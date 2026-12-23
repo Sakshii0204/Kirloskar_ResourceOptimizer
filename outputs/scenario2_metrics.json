@@ -1,0 +1,205 @@
+{
+  "solver_status": "OPTIMAL",
+  "is_optimal": true,
+  "total_weighted_tardiness": 29.0,
+  "best_objective_bound": 29.0,
+  "optimality_gap_percent": 0.0,
+  "solver_execution_time_sec": 1.2584615000000001,
+  "makespan_days": 21.5,
+  "delayed_orders_count": 4,
+  "orders_affected_by_anil_absence": [
+    "ORD-103"
+  ],
+  "comparison_totals": {
+    "scenario1_original_4_orders_weighted_tardiness": 12.5,
+    "scenario2_original_4_orders_weighted_tardiness": 29.0,
+    "scenario2_all_5_orders_weighted_tardiness": 29.0,
+    "note": "scenario2_all_5_orders_weighted_tardiness includes new order ORD-105 and is not directly comparable with Scenario 1's 4-order total."
+  },
+  "order_summaries": [
+    {
+      "order_id": "ORD-101",
+      "chiller_capacity_tr": 50.0,
+      "priority": "Medium",
+      "weight": 1,
+      "due_day": 10,
+      "completion_day": 14.0,
+      "tardiness_days": 4.0,
+      "weighted_tardiness": 4.0
+    },
+    {
+      "order_id": "ORD-102",
+      "chiller_capacity_tr": 200.0,
+      "priority": "High",
+      "weight": 2,
+      "due_day": 12,
+      "completion_day": 13.0,
+      "tardiness_days": 1.0,
+      "weighted_tardiness": 2.0
+    },
+    {
+      "order_id": "ORD-103",
+      "chiller_capacity_tr": 500.0,
+      "priority": "Critical",
+      "weight": 4,
+      "due_day": 16,
+      "completion_day": 21.5,
+      "tardiness_days": 5.5,
+      "weighted_tardiness": 22.0
+    },
+    {
+      "order_id": "ORD-104",
+      "chiller_capacity_tr": 100.0,
+      "priority": "Medium",
+      "weight": 1,
+      "due_day": 15,
+      "completion_day": 16.0,
+      "tardiness_days": 1.0,
+      "weighted_tardiness": 1.0
+    },
+    {
+      "order_id": "ORD-105",
+      "chiller_capacity_tr": 80.0,
+      "priority": "Critical",
+      "weight": 4,
+      "due_day": 11,
+      "completion_day": 11.0,
+      "tardiness_days": 0.0,
+      "weighted_tardiness": 0.0
+    }
+  ],
+  "engineer_utilization": [
+    {
+      "engineer_id": "E1",
+      "engineer_name": "Anil",
+      "role": "Senior Thermal Engineer",
+      "assigned_tasks_count": 4,
+      "total_assigned_days": 6.0,
+      "available_days": 21.5,
+      "utilization_percent": 27.91
+    },
+    {
+      "engineer_id": "E2",
+      "engineer_name": "Priya",
+      "role": "Mid CAD Engineer",
+      "assigned_tasks_count": 4,
+      "total_assigned_days": 13.0,
+      "available_days": 21.5,
+      "utilization_percent": 60.47
+    },
+    {
+      "engineer_id": "E3",
+      "engineer_name": "Rohan",
+      "role": "Mid CAD Engineer",
+      "assigned_tasks_count": 7,
+      "total_assigned_days": 13.0,
+      "available_days": 21.5,
+      "utilization_percent": 60.47
+    },
+    {
+      "engineer_id": "E4",
+      "engineer_name": "Sneha",
+      "role": "Junior Draughtsman",
+      "assigned_tasks_count": 7,
+      "total_assigned_days": 12.0,
+      "available_days": 21.5,
+      "utilization_percent": 55.81
+    },
+    {
+      "engineer_id": "E5",
+      "engineer_name": "Vikram",
+      "role": "Electrical Designer",
+      "assigned_tasks_count": 5,
+      "total_assigned_days": 9.0,
+      "available_days": 21.5,
+      "utilization_percent": 41.86
+    }
+  ],
+  "secondary_skill_tasks": [
+    {
+      "order_id": "ORD-101",
+      "task_name": "Sheet Metal & Piping",
+      "assigned_engineer": "E4 (Sneha)",
+      "duration_days": 2.5,
+      "is_frozen": false
+    },
+    {
+      "order_id": "ORD-102",
+      "task_name": "Thermal Sizing",
+      "assigned_engineer": "E3 (Rohan)",
+      "duration_days": 2.0,
+      "is_frozen": true
+    },
+    {
+      "order_id": "ORD-102",
+      "task_name": "Thermal Sizing",
+      "assigned_engineer": "E3 (Rohan)",
+      "duration_days": 0.5,
+      "is_frozen": false
+    },
+    {
+      "order_id": "ORD-105",
+      "task_name": "Thermal Sizing",
+      "assigned_engineer": "E3 (Rohan)",
+      "duration_days": 1.5,
+      "is_frozen": false
+    },
+    {
+      "order_id": "ORD-105",
+      "task_name": "Sheet Metal & Piping",
+      "assigned_engineer": "E4 (Sneha)",
+      "duration_days": 1.5,
+      "is_frozen": false
+    }
+  ],
+  "bottleneck_analysis": {
+    "highest_utilization_engineer": {
+      "engineer_id": "E2",
+      "engineer_name": "Priya",
+      "utilization_percent": 60.47,
+      "assigned_days": 13.0,
+      "available_days": 21.5
+    },
+    "single_point_of_failure_risks": [
+      {
+        "engineer_id": "E1",
+        "engineer_name": "Anil",
+        "role": "Senior Thermal Engineer",
+        "sole_task_count": 1,
+        "sole_tasks": [
+          "ORD-103 Thermal Sizing"
+        ]
+      },
+      {
+        "engineer_id": "E5",
+        "engineer_name": "Vikram",
+        "role": "Electrical Designer",
+        "sole_task_count": 5,
+        "sole_tasks": [
+          "ORD-101 Electrical & PLC",
+          "ORD-102 Electrical & PLC",
+          "ORD-103 Electrical & PLC",
+          "ORD-104 Electrical & PLC",
+          "ORD-105 Electrical & PLC"
+        ]
+      }
+    ],
+    "skill_coverage_shortages": [
+      "Electrical & PLC: only E5 (Vikram) qualified across all 5 orders (0 backup).",
+      "Thermal Sizing > 200 TR: only E1 (Anil) qualified (ORD-103 500 TR blocked during Anil's Days 3-5 absence)."
+    ]
+  },
+  "mitigation_recommendations": {
+    "findings_from_optimization": [
+      "Highest utilization: E2 (Priya) at 60.47%.",
+      "Single-point-of-failure risks: E5 (Vikram) for all 5 Electrical & PLC tasks; E1 (Anil) for >200 TR Thermal Sizing (ORD-103 paused Days 3-5).",
+      "Delayed orders in Scenario 2: ORD-101, ORD-102, ORD-103, ORD-104."
+    ],
+    "engineering_recommendations": {
+      "subcontracting": "Non-proprietary 2D Manufacturing Drawings or standard CAD detailing for lower-priority orders (e.g., ORD-104) could be considered for vetted external vendors without compromising core >200 TR thermal IP.",
+      "cross_training": "Cross-train a CAD engineer (E2 Priya or E3 Rohan) on Electrical & PLC to eliminate E5's zero-backup single-point-of-failure, and upskill E3 (Rohan) for >200 TR Thermal Sizing review under E1 supervision.",
+      "selective_overtime": "Targeted overtime on post-Day-5 E1/E5 critical-path tasks (e.g., ORD-103 Thermal Sizing and Electrical & PLC) could compress recovery if labor rules and fatigue limits permit."
+    },
+    "requires_separate_simulation": "Quantitative tardiness reductions from subcontracting, cross-training, or overtime are not claimed here; each option requires a dedicated CP-SAT re-optimization run."
+  }
+}

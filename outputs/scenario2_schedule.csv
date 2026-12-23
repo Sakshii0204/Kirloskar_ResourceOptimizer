@@ -1,0 +1,28 @@
+Order_ID,Task_Name,Assigned_Engineer,Start_Day,End_Day,Duration_Days,Is_Secondary_Skill,Is_Frozen
+ORD-101,Thermal Sizing,E1 (Anil),1.0,2.0,1.0,False,True
+ORD-101,3D CAD Modeling,E2 (Priya),6.5,8.5,2.0,False,False
+ORD-101,Sheet Metal & Piping,E4 (Sneha),8.5,11.0,2.5,True,False
+ORD-101,Electrical & PLC,E5 (Vikram),12.0,13.0,1.0,False,False
+ORD-101,2D Manufacturing Drawings,E4 (Sneha),14.0,15.0,1.0,False,False
+ORD-102,Thermal Sizing,E3 (Rohan),1.0,3.0,2.0,True,True
+ORD-102,Thermal Sizing,E3 (Rohan),3.0,3.5,0.5,True,False
+ORD-102,3D CAD Modeling,E2 (Priya),3.5,6.5,3.0,False,False
+ORD-102,Sheet Metal & Piping,E3 (Rohan),7.0,10.0,3.0,False,False
+ORD-102,Electrical & PLC,E5 (Vikram),10.0,12.0,2.0,False,False
+ORD-102,2D Manufacturing Drawings,E4 (Sneha),12.0,14.0,2.0,False,False
+ORD-103,Thermal Sizing,E1 (Anil),2.0,3.0,1.0,False,True
+ORD-103,Thermal Sizing,E1 (Anil),6.0,8.0,2.0,False,False
+ORD-103,3D CAD Modeling,E2 (Priya),8.5,12.5,4.0,False,False
+ORD-103,Sheet Metal & Piping,E2 (Priya),12.5,16.5,4.0,False,False
+ORD-103,Electrical & PLC,E5 (Vikram),16.5,19.5,3.0,False,False
+ORD-103,2D Manufacturing Drawings,E4 (Sneha),19.5,22.5,3.0,False,False
+ORD-104,Thermal Sizing,E1 (Anil),8.0,10.0,2.0,False,False
+ORD-104,3D CAD Modeling,E3 (Rohan),10.0,12.0,2.0,False,False
+ORD-104,Sheet Metal & Piping,E3 (Rohan),12.0,14.0,2.0,False,False
+ORD-104,Electrical & PLC,E5 (Vikram),14.0,16.0,2.0,False,False
+ORD-104,2D Manufacturing Drawings,E4 (Sneha),16.0,17.0,1.0,False,False
+ORD-105,Thermal Sizing,E3 (Rohan),3.5,5.0,1.5,True,False
+ORD-105,3D CAD Modeling,E3 (Rohan),5.0,7.0,2.0,False,False
+ORD-105,Sheet Metal & Piping,E4 (Sneha),7.0,8.5,1.5,True,False
+ORD-105,Electrical & PLC,E5 (Vikram),8.5,9.5,1.0,False,False
+ORD-105,2D Manufacturing Drawings,E4 (Sneha),11.0,12.0,1.0,False,False

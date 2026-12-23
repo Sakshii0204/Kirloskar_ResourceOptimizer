@@ -1,0 +1,8 @@
+Order_ID,Priority,Due_Day,Scenario1_Completion_Day,Scenario2_Completion_Day,Scenario1_Tardiness,Scenario2_Tardiness,Scenario1_Weighted_Tardiness,Scenario2_Weighted_Tardiness,Change_In_Completion_Day,Slipped_Vs_Scenario1
+ORD-101,Medium,10,8.5,14.0,0.0,4.0,0.0,4.0,5.5,True
+ORD-102,High,12,12.5,13.0,0.5,1.0,1.0,2.0,0.5,True
+ORD-103,Critical,16,18.0,21.5,2.0,5.5,8.0,22.0,3.5,True
+ORD-104,Medium,15,18.5,16.0,3.5,1.0,3.5,1.0,-2.5,False
+ORD-105,Critical,11,N/A,11.0,N/A,0.0,N/A,0.0,N/A,N/A (New Order)
+TOTAL (Original 4 Orders),-,-,-,-,-,-,12.5,29.0,-,Direct 4-order comparison
+TOTAL (All 5 Orders incl. ORD-105),-,-,-,-,-,-,N/A,29.0,-,Not directly comparable with Scenario 1 (includes new order ORD-105)

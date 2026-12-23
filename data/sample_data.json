@@ -1,0 +1,224 @@
+{
+  "planning_start_day": 1,
+  "required_task_sequence": [
+    "Thermal Sizing",
+    "3D CAD Modeling",
+    "Sheet Metal & Piping",
+    "Electrical & PLC",
+    "2D Manufacturing Drawings"
+  ],
+  "orders": [
+    {
+      "order_id": "ORD-101",
+      "chiller_capacity_tr": 50,
+      "priority": "Medium",
+      "weight": 1,
+      "due_day": 10,
+      "tasks": [
+        {
+          "task_name": "Thermal Sizing",
+          "duration_days": 1,
+          "sequence_order": 1
+        },
+        {
+          "task_name": "3D CAD Modeling",
+          "duration_days": 2,
+          "sequence_order": 2
+        },
+        {
+          "task_name": "Sheet Metal & Piping",
+          "duration_days": 2,
+          "sequence_order": 3
+        },
+        {
+          "task_name": "Electrical & PLC",
+          "duration_days": 1,
+          "sequence_order": 4
+        },
+        {
+          "task_name": "2D Manufacturing Drawings",
+          "duration_days": 1,
+          "sequence_order": 5
+        }
+      ]
+    },
+    {
+      "order_id": "ORD-102",
+      "chiller_capacity_tr": 200,
+      "priority": "High",
+      "weight": 2,
+      "due_day": 12,
+      "tasks": [
+        {
+          "task_name": "Thermal Sizing",
+          "duration_days": 2,
+          "sequence_order": 1
+        },
+        {
+          "task_name": "3D CAD Modeling",
+          "duration_days": 3,
+          "sequence_order": 2
+        },
+        {
+          "task_name": "Sheet Metal & Piping",
+          "duration_days": 3,
+          "sequence_order": 3
+        },
+        {
+          "task_name": "Electrical & PLC",
+          "duration_days": 2,
+          "sequence_order": 4
+        },
+        {
+          "task_name": "2D Manufacturing Drawings",
+          "duration_days": 2,
+          "sequence_order": 5
+        }
+      ]
+    },
+    {
+      "order_id": "ORD-103",
+      "chiller_capacity_tr": 500,
+      "priority": "Critical",
+      "weight": 4,
+      "due_day": 16,
+      "tasks": [
+        {
+          "task_name": "Thermal Sizing",
+          "duration_days": 3,
+          "sequence_order": 1
+        },
+        {
+          "task_name": "3D CAD Modeling",
+          "duration_days": 4,
+          "sequence_order": 2
+        },
+        {
+          "task_name": "Sheet Metal & Piping",
+          "duration_days": 4,
+          "sequence_order": 3
+        },
+        {
+          "task_name": "Electrical & PLC",
+          "duration_days": 3,
+          "sequence_order": 4
+        },
+        {
+          "task_name": "2D Manufacturing Drawings",
+          "duration_days": 3,
+          "sequence_order": 5
+        }
+      ]
+    },
+    {
+      "order_id": "ORD-104",
+      "chiller_capacity_tr": 100,
+      "priority": "Medium",
+      "weight": 1,
+      "due_day": 15,
+      "tasks": [
+        {
+          "task_name": "Thermal Sizing",
+          "duration_days": 2,
+          "sequence_order": 1
+        },
+        {
+          "task_name": "3D CAD Modeling",
+          "duration_days": 2,
+          "sequence_order": 2
+        },
+        {
+          "task_name": "Sheet Metal & Piping",
+          "duration_days": 2,
+          "sequence_order": 3
+        },
+        {
+          "task_name": "Electrical & PLC",
+          "duration_days": 2,
+          "sequence_order": 4
+        },
+        {
+          "task_name": "2D Manufacturing Drawings",
+          "duration_days": 1,
+          "sequence_order": 5
+        }
+      ]
+    }
+  ],
+  "engineers": [
+    {
+      "engineer_id": "E1",
+      "name": "Anil",
+      "role": "Senior Thermal Engineer",
+      "primary_skills": [
+        "Thermal Sizing"
+      ],
+      "primary_speed": 1.0,
+      "secondary_skills": [],
+      "secondary_speed": null,
+      "skill_restrictions": {},
+      "notes": "Only thermal specialist available for chillers above 200 TR."
+    },
+    {
+      "engineer_id": "E2",
+      "name": "Priya",
+      "role": "Mid CAD Engineer",
+      "primary_skills": [
+        "3D CAD Modeling",
+        "Sheet Metal & Piping"
+      ],
+      "primary_speed": 1.0,
+      "secondary_skills": [
+        "2D Manufacturing Drawings"
+      ],
+      "secondary_speed": 0.8,
+      "skill_restrictions": {}
+    },
+    {
+      "engineer_id": "E3",
+      "name": "Rohan",
+      "role": "Mid CAD Engineer",
+      "primary_skills": [
+        "3D CAD Modeling",
+        "Sheet Metal & Piping"
+      ],
+      "primary_speed": 1.0,
+      "secondary_skills": [
+        "Thermal Sizing"
+      ],
+      "secondary_speed": 0.8,
+      "skill_restrictions": {
+        "Thermal Sizing": {
+          "max_capacity_tr": 200
+        }
+      },
+      "notes": "Thermal Sizing eligibility restricted to chillers of 200 TR or below."
+    },
+    {
+      "engineer_id": "E4",
+      "name": "Sneha",
+      "role": "Junior Draughtsman",
+      "primary_skills": [
+        "2D Manufacturing Drawings"
+      ],
+      "primary_speed": 1.0,
+      "secondary_skills": [
+        "Sheet Metal & Piping"
+      ],
+      "secondary_speed": 0.8,
+      "skill_restrictions": {}
+    },
+    {
+      "engineer_id": "E5",
+      "name": "Vikram",
+      "role": "Electrical Designer",
+      "primary_skills": [
+        "Electrical & PLC"
+      ],
+      "primary_speed": 1.0,
+      "secondary_skills": [],
+      "secondary_speed": null,
+      "skill_restrictions": {}
+    }
+  ]
+}
