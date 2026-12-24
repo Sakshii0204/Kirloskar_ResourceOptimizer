@@ -12,7 +12,7 @@ Chiller design engineering orders vary in tonnage capacity, priority, and due da
 
 ## Technology Stack
 
-- **Language:** Python 3.13+
+- **Language:** Python 3.11+ (verified on Python 3.11.9 and 3.13.2)
 - **Optimization:** Google OR-Tools CP-SAT (`ortools>=9.11.4210`)
 - **Data & Reporting:** Pandas (`pandas>=2.2.0`), JSON (`data/sample_data.json`)
 - **Visualization:** Matplotlib (`matplotlib>=3.9.0`)
@@ -144,11 +144,11 @@ pytest -v
 - [x] Day 3 rescheduling cutoff with frozen/partial task preservation (`disruption.py`)
 - [x] Engineer E1 (Anil) Days 3–5 unavailability constraint and urgent `ORD-105` (`Critical`, `80 TR`, Due Day 11)
 - [x] CP-SAT rescheduling, Scenario 1 vs Scenario 2 comparison, metrics JSON, and Gantt chart (`scenario2.py`)
-- [x] Expanded unit test suite (44 passing tests)
+- [x] Expanded unit test suite (47 passing tests)
 
 ### Phase 4 – Final Validation & Demonstration Readiness (Complete)
 - [x] Project structure, output files, and reproducibility audited
-- [x] Complete regression suite (`45 passed`) and end-to-end CLI verification
+- [x] Complete regression suite (`47 passed`) and end-to-end CLI verification
 - [x] Finalized documentation and demonstration guide
 
 ---
@@ -176,6 +176,12 @@ pytest -v
 
 ### Executing Scenario 1
 
+In Windows CMD:
+```cmd
+set PYTHONPATH=src
+python -m resource_optimizer.scenario1
+```
+
 In PowerShell:
 ```powershell
 $env:PYTHONPATH = "src"
@@ -192,9 +198,10 @@ PYTHONPATH=src python -m resource_optimizer.scenario1
 - **`outputs/scenario1_gantt.png`**: Color-coded by customer order, hatched bars (`//`) indicate secondary-skill assignments (`0.8x` speed), arrows show sequential stage dependencies, and bar labels identify the assigned engineer.
 
 ### Scenario 1 Results Summary
-- **Solver Status:** `OPTIMAL` (0.00% gap, 0.2642 s)
+- **Solver Status:** `OPTIMAL` (0.00% gap, `18.5` working-day makespan)
 - **Total Weighted Tardiness:** `12.50` days (`ORD-101`: 0.0d, `ORD-102`: 0.5d, `ORD-103`: 2.0d, `ORD-104`: 3.5d)
-- **Primary Bottleneck:** `E5` (Vikram, Electrical Designer) — sole qualified engineer for all 4 `Electrical & PLC` tasks (`43.24%` utilization, zero backup coverage across the team), alongside high CAD load on `E2` (Priya, `72.97%` utilization).
+- **Engineer Utilization (18.5d horizon):** `E1` Anil `32.43%` (6.0d), `E2` Priya `62.16%` (11.5d), `E3` Rohan `67.57%` (12.5d, highest utilization), `E4` Sneha `45.95%` (8.5d), `E5` Vikram `43.24%` (8.0d).
+- **Primary Bottleneck:** `E5` (Vikram, Electrical Designer) — sole qualified engineer for all 4 `Electrical & PLC` tasks (`43.24%` utilization, zero backup coverage across the team).
 
 ---
 
@@ -203,14 +210,20 @@ PYTHONPATH=src python -m resource_optimizer.scenario1
 ### Disruption Scenario
 - **Rescheduling Cutoff:** Planning starts on Day 1; all work completed during Days 1–2 (`End_Day <= 3.0`) is frozen. Rescheduling begins on **Day 3**.
 - **Partially Completed Work:** Tasks started before Day 3 and ending after Day 3 are split into a frozen completed segment `[Start_Day, 3.0)` and a remaining-duration segment `[>= 3.0, End_Day)` pinned to the in-progress engineer:
-  - `ORD-101 | 3D CAD Modeling` (`E2` Priya): `1.0d` frozen (`2.0 -> 3.0`), `1.0d` remaining.
-  - `ORD-102 | Thermal Sizing` (`E3` Rohan, secondary): `2.0d` frozen (`1.0 -> 3.0`), `0.5d` remaining.
-  - `ORD-103 | Thermal Sizing` (`E1` Anil): `1.0d` frozen (`2.0 -> 3.0`), `2.0d` remaining.
+  - `ORD-102 | Thermal Sizing` (`E3` Rohan, secondary): `2.0d` frozen (`1.0 -> 3.0`), `0.5d` remaining (`3.0 -> 3.5`).
+  - `ORD-103 | Thermal Sizing` (`E1` Anil): `1.0d` frozen (`2.0 -> 3.0`), `2.0d` remaining (`6.0 -> 8.0`).
+  - (`ORD-101 | Thermal Sizing` on `E1` Anil is `100%` completed and frozen at `1.0 -> 2.0`.)
 - **Engineer Unavailability:** `E1` (Anil) is unavailable throughout **Days 3–5** (`[3.0, 6.0)`) via a fixed CP-SAT no-overlap interval and returns on **Day 6**.
 - **Urgent New Order (`ORD-105`):** Process Chiller, `80 TR`, `Critical` (weight `4`), Due Day `11`, 5 sequential tasks (`1d, 2d, 1d, 1d, 1d`).
 - **Optimization Objective:** Minimize total weighted tardiness across all 5 orders using the same half-day integer convention as Scenario 1.
 
 ### Executing Scenario 2
+
+In Windows CMD:
+```cmd
+set PYTHONPATH=src
+python -m resource_optimizer.scenario2
+```
 
 In PowerShell:
 ```powershell
@@ -230,7 +243,7 @@ PYTHONPATH=src python -m resource_optimizer.scenario2
 - **`outputs/scenario2_gantt.png`**: Shows all 5 orders, dotted frozen segments, hatched secondary-skill bars, and shaded red band for Anil's Days 3–5 absence.
 
 ### Scenario 2 Bottlenecks & Mitigation Recommendations
-- **Highest Utilization:** `E2` (Priya) at `66.67%` (`14.0 / 21.0` days).
+- **Highest Utilization:** `E2` (Priya) and `E3` (Rohan) tied at `60.47%` (`13.0 / 21.5` days); `E4` (Sneha) at `55.81%` (`12.0d`), `E5` (Vikram) at `41.86%` (`9.0d`), `E1` (Anil) at `27.91%` (`6.0d`).
 - **Single-Point-of-Failure Risks:** `E5` (Vikram) for all 5 `Electrical & PLC` tasks (`0` backup); `E1` (Anil) for `> 200 TR` Thermal Sizing (`ORD-103` paused during Days 3–5).
 - **Mitigation Proposals (requiring separate CP-SAT simulation to quantify):**
   1. **Subcontracting:** Non-proprietary `2D Manufacturing Drawings` on lower-priority orders (e.g., `ORD-104`).
@@ -266,12 +279,17 @@ PYTHONPATH=src python -m resource_optimizer.scenario2
 
 Run all commands from the project root (`D:\Kirloskar_ResourceOptimizer`):
 
-1. **Set Python source path (PowerShell):**
-   ```powershell
-   $env:PYTHONPATH = "src"
-   ```
-2. **Verify all 45 automated unit & integration tests:**
-   ```powershell
+1. **Set Python source path:**
+   - Windows CMD:
+     ```cmd
+     set PYTHONPATH=src
+     ```
+   - PowerShell:
+     ```powershell
+     $env:PYTHONPATH = "src"
+     ```
+2. **Verify all 47 automated unit & integration tests:**
+   ```cmd
    python -m pytest -v
    ```
 3. **Run Scenario 1 (Baseline Optimal Schedule):**
